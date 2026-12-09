@@ -112,6 +112,8 @@ h2{font-size:clamp(24px,4.2vw,34px);font-weight:900;line-height:1.35;letter-spac
 .box h3{font-size:16px;font-weight:900;margin-bottom:14px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td{padding:12px 0;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{white-space:nowrap;width:1%;padding-right:16px}
+@media (max-width:600px){table{font-size:13px}.box table tr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-top:1px solid var(--line)}.box table td{border-top:0;width:auto;padding-right:0}.box table td:last-child{text-align:right}}
 td:first-child{font-weight:700;width:38%}
 td:last-child{text-align:right;font-family:Inter,"Zen Kaku Gothic New",sans-serif}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13px;font-family:Inter,sans-serif}
@@ -404,7 +406,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:40px 0 20px}
 <tr><td>完全初心者講習</td><td>3,000円／回</td></tr>
 <tr><td>初級・中級</td><td>月5,000円<wbr/>（月2回）</td></tr>
 <tr><td>プライベート</td><td>1時間 3,500円</td></tr>
-<tr><td>レンタル</td><td>板・プロテクターレンタル可能</td></tr>
+<tr><td>レンタル</td><td>板・プロテクター<wbr/>レンタル可能</td></tr>
 </table>
 <h3 style="margin-top:22px">場所</h3>
 <div class="map"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E8%87%A8%E6%B5%B7%E5%BA%83%E5%9F%9F%E9%98%B2%E7%81%BD%E5%85%AC%E5%9C%92&amp;output=embed" title="東京臨海広域防災公園の地図"></iframe></div>
