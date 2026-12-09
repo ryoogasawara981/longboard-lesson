@@ -272,12 +272,28 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:40px 0 20px}
   .voices{grid-template-columns:none}
 }
 </style>
-<style>body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}.cm.eol{visibility:hidden}.community-wrap .vid video{object-fit:cover}.pcbr{display:none}@media (min-width:761px){.pcbr{display:inline}.lead{max-width:900px}}.community-wrap .cv{padding:16px 0 0;background:#f0eee7;border-bottom:1px solid var(--line)}.community-wrap .cvrow{padding:0 16px 16px}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}.cm.eol{visibility:hidden}.menu-btn{position:fixed;top:12px;right:14px;z-index:60;width:46px;height:46px;border:0;border-radius:50%;background:rgba(20,20,18,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-content:center;gap:5px;cursor:pointer}.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#fff}.menu-btn:focus-visible,.menu a:focus-visible,.menu-x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.menu{position:fixed;inset:0;z-index:70}.menu-bg{position:absolute;inset:0;background:rgba(0,0,0,.45)}.menu-panel{position:absolute;top:0;right:0;bottom:0;width:min(320px,86vw);background:var(--paper,#fff);padding:72px 28px 28px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;box-shadow:-8px 0 30px rgba(0,0,0,.2);animation:menuIn .25s ease}@keyframes menuIn{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}.menu-h{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.08em;margin:0 0 8px}.menu-panel a{display:block;padding:13px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:16px;font-weight:700}.menu-panel a.menu-cta{margin-top:18px;border:0;border-radius:999px;background:#06c755;color:#fff;text-align:center;padding:14px}.menu-x{position:absolute;top:14px;right:16px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;color:var(--ink);cursor:pointer}section[id],#roadmap{scroll-margin-top:16px}.community-wrap .vid video{object-fit:cover}.pcbr{display:none}@media (min-width:761px){.pcbr{display:inline}.lead{max-width:900px}}.community-wrap .cv{padding:16px 0 0;background:#f0eee7;border-bottom:1px solid var(--line)}.community-wrap .cvrow{padding:0 16px 16px}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 </head>
 <body>
 <header class="hero">
 <div class="bg"><video autoplay="" id="topv" loop="" muted="" playsinline="" preload="auto"></video></div>
-<div class="top"><div class="logo">LONGBOARD CLASS</div><a href="#classes">クラス一覧</a></div>
+<div class="top"><div class="logo">LONGBOARD CLASS</div></div>
+<button type="button" class="menu-btn" id="menuBtn" aria-label="目次を開く" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+<nav class="menu" id="menu" aria-label="目次" hidden>
+<div class="menu-bg" data-close></div>
+<div class="menu-panel">
+<button type="button" class="menu-x" data-close aria-label="目次を閉じる">×</button>
+<p class="menu-h">目次</p>
+<a href="#about">教室について</a>
+<a href="#classes">4つのクラス</a>
+<a href="#roadmap">クラスの進み方</a>
+<a href="#community">コミュニティ</a>
+<a href="#instructor">講師</a>
+<a href="#schedule">日程・料金・場所</a>
+<a href="#faq">よくある質問</a>
+<a href="#join" class="menu-cta">お申し込み</a>
+</div>
+</nav>
 <div class="inner">
 <span class="place">東京・有明</span>
 <h1><small>Longboard Class</small>ロングスケートボードレッスン</h1>
@@ -287,7 +303,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:40px 0 20px}
 </div>
 </div>
 </header>
-<section>
+<section id="about">
 <div class="wrap">
 <div class="en">About</div>
 <h2 id="about-h">はじめて<wbr/>板に<wbr/>立つ日から<br/>自分の<wbr/>滑りが<wbr/>見つかるまで</h2>
@@ -350,7 +366,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:40px 0 20px}
 </div>
 </article>
 </div>
-<div class="path">
+<div class="path" id="roadmap">
 <div class="en" style="color:#9a998f">Roadmap</div>
 <h2 style="color:#fff;margin-bottom:0">クラスの<wbr/>進み方</h2>
 <div class="steps"><span>完全初心者講習</span><i>→</i><span>初級</span><i>→</i><span>卒業試験</span><i>→</i><span>中級</span></div>
@@ -360,7 +376,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:40px 0 20px}
 </div>
 </div>
 </section>
-<section style="padding-top:0">
+<section id="community" style="padding-top:0">
 <div class="wrap">
 <div class="en">Community</div>
 <h2>一人で<wbr/>練習するより<br/>続けられる</h2>
@@ -369,7 +385,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:40px 0 20px}
 <div class="community-wrap jflo"><div class="ig"><iframe allowtransparency="true" loading="lazy" src="https://www.instagram.com/reel/DXs-wA1CI2K/embed" title="J-FLO の Instagram リール"></iframe></div><div class="jside"><div class="jph"><img src="img/jflo.jpg" alt="全日本ロングボード大会 J-FLO の参加者の集合写真" loading="lazy"></div><div class="kcap"><b>全日本ロングボード大会 J-FLO</b><span>Japan Longboarding Open</span><a class="iglink" href="https://www.instagram.com/reel/DXs-wA1CI2K/">Instagramで<wbr/>見る</a></div></div></div>
 </div>
 </section>
-<section style="padding-top:0">
+<section id="instructor" style="padding-top:0">
 <div class="wrap">
 <div class="en">Instructor</div>
 <h2>講師</h2>
@@ -389,7 +405,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:40px 0 20px}
 </div>
 </div>
 </div></section>
-<section style="padding-top:0">
+<section id="schedule" style="padding-top:0">
 <div class="wrap">
 <div class="en">Schedule &amp; Price</div>
 <h2>日程・料金・場所</h2>
@@ -415,7 +431,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:40px 0 20px}
 </div>
 </div>
 </section>
-<section style="padding-top:0">
+<section id="faq" style="padding-top:0">
 <div class="wrap" style="max-width:760px">
 <div class="en">FAQ</div>
 <h2>よく<wbr/>ある<wbr/>質問</h2>
@@ -482,5 +498,11 @@ const build=()=>{const {y,m}=shown(),o=ov(y,m);document.getElementById('calm').t
 build();
 fetch(PRIVATE_CSV).then(r=>r.text()).then(t=>{const {m}=shown();priv=[];t.trim().split('\n').slice(1).forEach(l=>{const v=l.split(',')[0].replace(/"/g,'').trim();const x=v.match(/(\d+)[\/月](\d+)/);if(x&&parseInt(x[1])-1===m)priv.push(parseInt(x[2]))});build()}).catch(()=>{});
 }</script>
+<script>{const b=document.getElementById("menuBtn"),m=document.getElementById("menu");
+const open=()=>{m.hidden=false;b.setAttribute("aria-expanded","true");document.body.style.overflow="hidden";m.querySelector(".menu-x").focus()};
+const close=()=>{m.hidden=true;b.setAttribute("aria-expanded","false");document.body.style.overflow="";b.focus({preventScroll:true})};
+b.addEventListener("click",open);
+m.addEventListener("click",e=>{if(e.target.closest("[data-close]"))close();else{const l=e.target.closest("a");if(l){e.preventDefault();m.hidden=true;b.setAttribute("aria-expanded","false");document.body.style.overflow="";const t=document.querySelector(l.getAttribute("href"));if(t)requestAnimationFrame(()=>t.scrollIntoView({behavior:"smooth",block:"start"}))}}});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!m.hidden)close()})}</script>
 </body>
 </html>
