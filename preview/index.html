@@ -563,7 +563,7 @@ section.about-sec{padding-top:0}
 </div>
 </section>
 <footer><a href="../tokushoho.html" style="color:inherit">特定商取引法に<wbr/>基づく<wbr/>表記</a>　©︎ Longboard Class</footer>
-<div class="sticky hide" id="sticky"><span><b>次回の<wbr/>初心者講習</b>12月27日<wbr/>（日）<wbr/>10:00〜</span><a class="btn btn-line" href="#join">申し込む</a></div>
+<div class="sticky hide" id="sticky"><span><b>次回の<wbr/>初心者講習</b><span id="nextBeg">12月27日<wbr/>（日）<wbr/>10:00〜</span></span><a class="btn btn-line" href="#join">申し込む</a></div>
 <script>const s=document.getElementById("sticky"),h=document.querySelector(".hero"),j=document.getElementById("join");function u(){const y=scrollY,hb=h.offsetHeight*0.8,jt=j.getBoundingClientRect().top;s.classList.toggle("hide",y<hb||jt<innerHeight*0.6)}addEventListener("scroll",u,{passive:true});u();</script>
 <script>function sw(b){const c=b.parentElement;c.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");const box=c.previousElementSibling;const img=(box.classList.contains("community")?box:box).querySelector("img");img.src=b.querySelector("img").src;c.querySelector("small").textContent=b.dataset.label}</script>
 <script>function tsw(b){const c=b.parentElement;c.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");document.getElementById(c.dataset.target).innerHTML=b.dataset.html}
@@ -601,6 +601,10 @@ const build=()=>{const {y,m}=shown(),o=ov(y,m);document.getElementById('calm').t
   else if(d===f||d===th)c='c';else if(d===sc)c='b';else if(priv.includes(d))c='p';h+='<div'+(c?' class="'+c+'"':'')+'>'+d+'</div>'}
  document.getElementById('calg').innerHTML=h;const n=document.getElementById('caln');if(o&&o.note){n.innerHTML=o.note;n.hidden=false}else{n.innerHTML='';n.hidden=true}};
 build();
+{const el=document.getElementById('nextBeg');if(el){const t=new Date();t.setHours(0,0,0,0);let y=t.getFullYear(),m=t.getMonth(),hit=null;
+for(let k=0;k<4&&!hit;k++){const o=ov(y,m);const days=o?[...o.beg.map(d=>[d,'12:00']),...o.both.map(d=>[d,'10:00'])]:[[nth(y,m,2),'12:00']];days.sort((a,b)=>a[0]-b[0]);
+for(const [d,tm] of days){const dt=new Date(y,m,d);if(dt>=t){hit=[dt,tm];break}}m++;if(m>11){m=0;y++}}
+if(hit){const w='日月火水木金土'[hit[0].getDay()];el.textContent=(hit[0].getMonth()+1)+'月'+hit[0].getDate()+'日（'+w+'）'+hit[1]+'〜'}}}
 fetch(PRIVATE_CSV).then(r=>r.text()).then(t=>{const {m}=shown();priv=[];t.trim().split('\n').slice(1).forEach(l=>{const v=l.split(',')[0].replace(/"/g,'').trim();const x=v.match(/(\d+)[\/月](\d+)/);if(x&&parseInt(x[1])-1===m)priv.push(parseInt(x[2]))});build()}).catch(()=>{});
 }</script>
 <script>{const b=document.getElementById("menuBtn"),m=document.getElementById("menu");
